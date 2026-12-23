@@ -1,0 +1,5 @@
+const list=document.getElementById('list');let tasks=[];try{const saved=JSON.parse(localStorage.getItem('practice-tasks')||'[]');if(Array.isArray(saved))tasks=saved.filter(x=>typeof x==='string');}catch{}
+const message=document.getElementById('message');
+function save(){try{localStorage.setItem('practice-tasks',JSON.stringify(tasks));}catch{message.textContent='Could not save. This change will be lost on refresh.';}}
+function render(){list.replaceChildren();tasks.forEach((text,index)=>{const row=document.createElement('li');row.textContent=text;const button=document.createElement('button');button.textContent='Delete';button.onclick=()=>{message.textContent='';tasks.splice(index,1);save();render();};row.append(button);list.append(row);});}
+document.getElementById('form').onsubmit=e=>{e.preventDefault();const input=document.getElementById('text'),text=input.value.trim();if(!text){message.textContent='Please type a task first.';return;}message.textContent='';tasks.push(text);save();render();input.value='';};render();
